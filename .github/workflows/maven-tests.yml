@@ -25,5 +25,15 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Ejecutar pruebas Maven
-        run: mvn -B test
+      - name: Compilar y ejecutar pruebas unitarias y de integracion
+        run: mvn -B clean verify
+
+      - name: Guardar reportes de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-pruebas
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+          if-no-files-found: ignore
